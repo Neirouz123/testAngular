@@ -1,0 +1,42 @@
+<div class="container">
+    <h1 class="text-center mt-5">Liste des tags</h1>
+    <a routerLink="/tag/add" class="btn btn-primary mb-3">Ajouter un tag</a>
+    <div class="row mt-2">
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Description</th>
+                        <th>Couleur</th>
+                        <th>Date de création</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of tags">
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.description }}</td>
+                        <td>
+                            <span class="badge" [style.background-color]="item.color" [style.color]="'white'">
+                                {{ item.color }}
+                            </span>
+                        </td>
+                        <td>{{ item.created_at | date:'short' }}</td>
+                        <td>{{ item.status ? 'Actif' : 'Inactif' }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-info text-white me-2"
+                                [routerLink]="['/tag/details/', item.id]">Détails</a>
+                            <a class="btn btn-sm btn-primary me-2" [routerLink]="['/tag/update/', item.id]">Éditer</a>
+                            <button class="btn btn-sm btn-danger" (click)="removeTag(item.id)">Supprimer</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>

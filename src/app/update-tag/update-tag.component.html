@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="card mb-5 mt-5 bg-light p-4">
+        <div class="card-name text-center">
+            <h1>Mettre à jour un Tag</h1>
+        </div>
+        <div class="card-body" *ngIf="editForm">
+            <form [formGroup]="editForm">
+                <div class="mb-3">
+                    <label for="nom" class="form-label">Nom :</label>
+                    <input type="text" formControlName="name" id="nom" name="nom" class="form-control" />
+                    <div class="alert alert-danger m-2"
+                        *ngIf="editForm.get('name')?.errors?.['required'] && editForm.get('name')?.touched">Le champ
+                        "Nom" est obligatoire.</div>
+                    <div class="alert alert-danger m-2"
+                        *ngIf="editForm.get('name')?.errors?.['minlength'] && editForm.get('name')?.touched">Le champ
+                        "Nom" doit avoir au moins 3 caractères.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description :</label>
+                    <textarea formControlName="description" class="form-control" rows="3" id="description"
+                        name="description"></textarea>
+                    <div class="alert alert-danger m-2"
+                        *ngIf="descriptionControl?.errors?.['required'] && (descriptionControl?.dirty || descriptionControl?.touched)">
+                        Le champ "Description" est obligatoire.</div>
+                    <div class="alert alert-danger m-2"
+                        *ngIf="descriptionControl?.errors?.['minlength'] && (descriptionControl?.dirty || descriptionControl?.touched)">
+                        Le champ "Description" doit avoir au moins 10 caractères.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="color" class="form-label">Couleur :</label>
+                    <input type="color" formControlName="color" class="form-control form-control-color" id="color"
+                        name="color" title="Choisir une couleur" />
+                    <div class="alert alert-danger m-2"
+                        *ngIf="editForm.get('color')?.errors?.['required'] && (editForm.get('color')?.dirty || editForm.get('color')?.touched)">
+                        Le champ "Couleur" est obligatoire.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="statut" class="form-label">Statut :</label>
+                    <select class="form-select" formControlName="status" id="statut" name="statut"
+                        aria-label="Default select example">
+                        <option selected value="null" disabled>-- Sélectionnez un statut --</option>
+                        <option *ngFor="let s of availableStatus" value="{{s}}">{{ s }}</option>
+                    </select>
+                    <div class="alert alert-danger m-2"
+                        *ngIf="statusControl?.errors?.['required'] && statusControl?.touched">Le champ "Statut" est
+                        obligatoire.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="date" class="form-label">Date de création :</label>
+                    <input type="date" formControlName="created_at" class="form-control" readonly placeholder=""
+                        id="date" name="date" />
+                </div>
+
+                <button type="submit" [disabled]="editForm.invalid" (click)="saveChanges()"
+                    class="btn btn-primary">Soumettre</button>
+            </form>
+        </div>
+    </div>
+
+</div>

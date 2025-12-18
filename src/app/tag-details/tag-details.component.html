@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="card mt-5 mb-5 bg-light p-4">
+        <div class="card-title text-center">
+            <h1>Détails du tag</h1>
+        </div>
+        <div class="card-body" *ngIf="tagDetails">
+            <ul class="list-group">
+                <li class="list-group-item"><strong>ID :</strong> {{ tagDetails.id }}</li>
+                <li class="list-group-item"><strong>Nom :</strong> {{ tagDetails.name }}</li>
+                <li class="list-group-item"><strong>Description :</strong> {{ tagDetails.description }}</li>
+                <li class="list-group-item">
+                    <strong>Couleur :</strong>
+                    <span class="badge ms-2" [style.background-color]="tagDetails.color" [style.color]="'white'">
+                        {{ tagDetails.color }}
+                    </span>
+                </li>
+                <li class="list-group-item"><strong>Date de création :</strong> {{ tagDetails.created_at | date:'short'
+                    }}</li>
+                <li class="list-group-item"><strong>Statut :</strong> {{ tagDetails.status ? 'Actif' : 'Inactif' }}</li>
+            </ul>
+        </div>
+        <a routerLink="/tags" class="btn btn-secondary mt-3">Retour à la liste des tags <i
+                class="fas fa-arrow-left"></i></a>
+    </div>
+</div>
